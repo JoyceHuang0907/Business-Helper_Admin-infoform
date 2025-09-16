@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商務資料表單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f3f0 0%, #ede8e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #6b6b6b;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #faf9f7;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(155, 155, 155, 0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            color: #8d8680;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        /* 成功頁面樣式 */
+        .success-page {
+            display: none;
+            text-align: center;
+            padding: 100px 40px;
+            background: #faf9f7;
+            border-radius: 20px;
+            border: 1px solid rgba(155, 155, 155, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .success-page.show {
+            display: block !important;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .success-title {
+            font-size: 36px;
+            color: #a8a298;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .success-icon {
+            font-size: 120px;
+            color: #b8afa6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .success-text {
+            font-size: 20px;
+            color: #9b9388;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* 表單內容區域 */
+        .form-content {
+            display: block;
+        }
+
+        .form-content.hide {
+            display: none !important;
+        }
+
+        .section-title {
+            color: #a8a298;
+            font-size: 20px;
+            font-weight: 300;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e2dd;
+            letter-spacing: 1px;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-group.full-width {
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #8d8680;
+            font-weight: 400;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .required {
+            color: #c9a96e;
+        }
+
+        input[type="text"]::placeholder,
+        input[type="email"]::placeholder,
+        input[type="tel"]::placeholder,
+        input[type="url"]::placeholder,
+        textarea::placeholder {
+            color: #c4bdb6;
+            opacity: 1;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #d4ccc4;
+            border-radius: 12px;
+            font-size: 15px;
+            background: #ffffff;
+            color: #6b6b6b;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="url"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #b8afa6;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(184, 175, 166, 0.1);
+            transform: translateY(-1px);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a8a298' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* 檔案上傳樣式 */
+        .file-upload {
+            position: relative;
+            width: 100%;
+        }
+
+        .file-input-display {
+            width: 100%;
+            padding: 25px 20px;
+            border: 2px dashed #d4ccc4;
+            border-radius: 12px;
+            background: #ffffff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-input-display:hover {
+            border-color: #b8afa6;
+            background: #fefefe;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .file-input-display.drag-over {
+            border-color: #a8a298;
+            background: #fefefe;
+            box-shadow: 0 8px 25px rgba(184, 175, 166, 0.15);
+        }
+
+        .file-input-hidden {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+
+        .upload-icon {
+            font-size: 28px;
+            color: #b8afa6;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #8d8680;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .upload-hint {
+            color: #a8a298;
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .file-selected {
+            color: #8d8680;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #b8afa6, #a8a298);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #a8a298, #9b9388);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 162, 152, 0.25);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            display: none;
+            background: linear-gradient(135deg, #e8d5d5, #d4b8b8);
+            color: #8b4444;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 400;
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-title {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1 class="form-title">管理者個人資料表</h1>
+        
+        <!-- 提交成功頁面 -->
+        <div class="success-page" id="successPage">
+            <div class="success-icon">✓</div>
+            <div class="success-title">提交成功</div>
+            <div class="success-text">
+                我們將為您新增/修改相關資料
+            </div>
+        </div>
+
+        <!-- 表單內容區域 -->
+        <div class="form-content" id="formContent">
+            <form id="businessForm">
+                <!-- 基本資料區塊 -->
+                <div class="section-title">基本資料</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">分類</label>
+                        <input type="text" id="category" name="category" placeholder="請輸入分類">
+                    </div>
+                    <div class="form-group">
+                        <label for="name">姓名 <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="englishName">英文名</label>
+                        <input type="text" id="englishName" name="englishName">
+                    </div>
+                    <div class="form-group">
+                        <label for="position">職稱</label>
+                        <input type="text" id="position" name="position">
+                    </div>
+                </div>
+
+                <!-- 聯絡資訊區塊 -->
+                <div class="section-title">聯絡資訊</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">E-mail <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">電話</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mobile">手機</label>
+                        <input type="tel" id="mobile" name="mobile">
+                    </div>
+                    <div class="form-group">
+                        <label for="fax">傳真號碼</label>
+                        <input type="tel" id="fax" name="fax">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lineId">Line ID</label>
+                        <input type="text" id="lineId" name="lineId">
+                    </div>
+                    <div class="form-group">
+                        <label for="personalAvatarUrl">個人頭像網址</label>
+                        <input type="url" id="personalAvatarUrl" name="personalAvatarUrl" placeholder="https://">
+                    </div>
+                </div>
+
+                <!-- 隱藏欄位 -->
+                <input type="hidden" id="lineUserId" name="lineUserId">
+
+                <!-- 公司資訊區塊 -->
+                <div class="section-title">公司資訊</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyName">公司名稱</label>
+                        <input type="text" id="companyName" name="companyName">
+                    </div>
+                    <div class="form-group">
+                        <label for="companyEnglishName">公司英文名稱</label>
+                        <input type="text" id="companyEnglishName" name="companyEnglishName">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="companyAddress">公司地址</label>
+                        <textarea id="companyAddress" name="companyAddress" placeholder="請輸入完整公司地址"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyTaxNumber">公司統編</label>
+                        <input type="text" id="companyTaxNumber" name="companyTaxNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="companyWebsite">公司官網</label>
+                        <input type="url" id="companyWebsite" name="companyWebsite" placeholder="https://">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyLogoUrl">公司Logo圖片網址</label>
+                        <input type="url" id="companyLogoUrl" name="companyLogoUrl" placeholder="https://">
+                    </div>
+                    <div class="form-group"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="companyDescription">公司簡介</label>
+                        <textarea id="companyDescription" name="companyDescription" placeholder="請簡述公司業務內容"></textarea>
+                    </div>
+                </div>
+
+                <!-- 社群媒體區塊 -->
+                <div class="section-title">社群媒體</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="facebook">Facebook</label>
+                        <input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/">
+                    </div>
+                    <div class="form-group">
+                        <label for="instagram">Instagram</label>
+                        <input type="url" id="instagram" name="instagram" placeholder="https://instagram.com/">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="threads">Threads</label>
+                        <input type="url" id="threads" name="threads" placeholder="https://threads.net/">
+                    </div>
+                    <div class="form-group">
+                        <label for="youtube">YouTube</label>
+                        <input type="url" id="youtube" name="youtube" placeholder="https://youtube.com/">
+                    </div>
+                </div>
+
+                <!-- 組織社團區塊 -->
+                <div class="section-title">組織 / 社團</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="organizationRegion">社團or組織地區</label>
+                        <input type="text" id="organizationRegion" name="organizationRegion">
+                    </div>
+                    <div class="form-group">
+                        <label for="organizationName">社團or組織名</label>
+                        <input type="text" id="organizationName" name="organizationName">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="organizationImageUrl">社團or組織圖片網址</label>
+                        <input type="url" id="organizationImageUrl" name="organizationImageUrl" placeholder="https://">
+                    </div>
+                    <div class="form-group"></div>
+                </div>
+
+                <!-- 其他資訊區塊 -->
+                <div class="section-title">其他資訊</div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="specialIntroduction">特別介紹</label>
+                        <textarea id="specialIntroduction" name="specialIntroduction" placeholder="請描述任何特別想要介紹或補充的資訊"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">送出表單</button>
+            </form>
+
+            <div class="error-message" id="errorMessage">
+                送出失敗，請稍後再試。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 從 URL 參數獲取預填資料
+        function getUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const params = {};
+            for (const [key, value] of urlParams) {
+                params[key] = decodeURIComponent(value);
+            }
+            return params;
+        }
+
+        // 預填表單資料
+        function prefillForm() {
+            const params = getUrlParams();
+            
+            // 欄位對應表
+            const fieldMappings = {
+                'category': 'category',
+                'name': 'name',
+                'englishName': 'englishName', 
+                'position': 'position',
+                'email': 'email',
+                'phone': 'phone',
+                'mobile': 'mobile',
+                'fax': 'fax',
+                'lineId': 'lineId',
+                'lineUserId': 'lineUserId',
+                'companyName': 'companyName',
+                'companyEnglishName': 'companyEnglishName',
+                'companyAddress': 'companyAddress',
+                'companyTaxNumber': 'companyTaxNumber',
+                'companyLogoUrl': 'companyLogoUrl',
+                'companyWebsite': 'companyWebsite',
+                'personalAvatarUrl': 'personalAvatarUrl',
+                'companyDescription': 'companyDescription',
+                'facebook': 'facebook',
+                'instagram': 'instagram',
+                'threads': 'threads',
+                'youtube': 'youtube',
+                'organizationRegion': 'organizationRegion',
+                'organizationName': 'organizationName',
+                'organizationImageUrl': 'organizationImageUrl',
+                'specialIntroduction': 'specialIntroduction'
+            };
+
+            Object.entries(fieldMappings).forEach(([param, fieldId]) => {
+                if (params[param]) {
+                    const field = document.getElementById(fieldId);
+                    if (field) {
+                        field.value = params[param];
+                    }
+                }
+            });
+        }
+
+        // 表單送出處理
+        document.getElementById('businessForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const params = getUrlParams();
+            const webhookUrl = params.webhook;
+
+            if (!webhookUrl) {
+                document.getElementById('errorMessage').textContent = '未設定 Webhook URL';
+                document.getElementById('errorMessage').style.display = 'block';
+                return;
+            }
+
+            // 收集表單資料
+            const formData = new FormData();
+            const form = e.target;
+
+            // 添加所有表單欄位到 FormData
+            Array.from(form.elements).forEach(element => {
+                if (element.name && element.type !== 'submit') {
+                    formData.append(element.name, element.value);
+                }
+            });
+
+            // 添加時間戳記
+            formData.append('timestamp', new Date().toISOString());
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    // 隱藏表單，顯示成功頁面
+                    document.getElementById('formContent').classList.add('hide');
+                    document.getElementById('successPage').classList.add('show');
+                    window.scrollTo(0, 0);
+                } else {
+                    throw new Error('網路錯誤');
+                }
+            } catch (error) {
+                document.getElementById('errorMessage').style.display = 'block';
+                console.error('送出表單錯誤:', error);
+            }
+        });
+
+        // 頁面載入時執行預填
+        document.addEventListener('DOMContentLoaded', prefillForm);
+    </script>
+</body>
+</html>
